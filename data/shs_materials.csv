@@ -1,16 +1,16 @@
-medium,category,state,T_min_C,T_max_C,density_kg_m3,cp_kJ_kgK,k_W_mK,approx_cost_USD_per_kg,limit_reason,typical_application,references
-Water (unpressurized),Low,Liquid,0,95,1000,4.19,0.6,0.001,Boiling at ambient pressure,Domestic hot water / district heating,R4;R5
-Water (pressurized),Medium,Liquid,0,200,900,4.3,0.68,0.001,Vessel pressure cost,Industrial steam accumulators,R4;R14
-Mineral thermal oil,Medium,Liquid,0,300,770,2.6,0.12,0.3,Thermal cracking/oxidation,Industrial process heat,R1
-Synthetic oil (Therminol VP-1),Medium,Liquid,12,400,900,2.3,0.11,3.0,Thermal decomposition,Parabolic trough CSP,R1;R6
-Concrete,Medium,Solid,20,500,2200,0.85,1.5,0.05,Dehydration and cracking,Low-cost solid storage,R1;R7
-Hitec XL (Ca/Na/K nitrate),High,Liquid,130,500,1990,1.45,0.52,1.2,Nitrate decomposition,CSP / process heat,R8;R9
-Hitec (NaNO3-KNO3-NaNO2),High,Liquid,145,535,1990,1.56,0.6,0.93,Nitrite oxidation,CSP,R1;R8
-Solar Salt (60NaNO3-40KNO3),High,Liquid,260,565,1900,1.5,0.55,0.5,Freezing point / decomposition,Commercial tower CSP,R1;R2;R8
-Cast iron,High,Solid,20,700,7200,0.56,37.0,1.0,Oxidation / creep,Compact solid storage,R1;R3
-Rocks / gravel (basalt),High,Solid,20,800,2700,0.95,2.0,0.03,Thermal cracking,Packed-bed storage,R1;R3
-Chloride salt (MgCl2-KCl-NaCl),High,Liquid,420,750,1700,1.1,0.45,0.35,Container corrosion,Gen3 CSP,R10;R13
-Liquid sodium,High,Liquid,100,880,850,1.3,70.0,2.0,Boiling point / safety,Nuclear / advanced CSP,R11
-Sand / ceramic particles,High,Solid,20,1100,1600,1.0,0.3,0.05,Sintering,Sand batteries / particle CSP,R12;R13
-Refractory brick (magnesia),High,Solid,20,1500,3000,1.15,5.0,0.8,Refractory limit,Industrial thermal batteries,R1;R3
-Graphite (inert atmosphere),High,Solid,20,2000,1800,1.4,100.0,2.5,Oxidation (needs inert gas),Experimental high-temp storage,R3
+medium,category,state,T_min_C,T_max_C,density_kg_m3,cp_kJ_kgK,k_W_mK,approx_cost_USD_per_kg,limit_reason,typical_application,references,values_source,verification
+Water (unpressurized),Low,Liquid,0,95,1000,4.19,0.6,0.001,Boiling at ambient pressure,Domestic hot water / district heating,R4;R5,"Standard water properties (R4, R5); not re-checked on ScienceDirect",Not re-checked
+Water (pressurized),Medium,Liquid,0,200,900,4.3,0.68,0.001,Vessel pressure cost,Industrial steam accumulators,R2;R4;R14,R2 Table 2: PS10 steam accumulator 240-260 C. Properties from R4/R14 not re-checked,Not re-checked
+Mineral thermal oil,Medium,Liquid,200,300,770,2.6,0.12,0.3,Thermal cracking/oxidation,Industrial process heat,R1;R2,"R1 Table 4: T 200-300 C, rho 770, k 0.12, cp 2.6, cost 0.30",Verified
+Synthetic oil (Therminol VP-1),Medium,Liquid,12,400,900,2.3,0.11,3.0,Thermal decomposition,Parabolic trough CSP,R1;R2;R6,"Properties: R1 Table 4 / R2 Table 4 (synthetic oil 900, 0.11, 2.3, cost 3.00). T range 12-400 C: R6 datasheet (not re-checked)",Partly verified
+Concrete,Medium,Solid,200,500,2200,0.85,1.5,0.05,Dehydration and cracking,Low-cost solid storage,R1;R2;R7,"R1 Table 1 reinforced concrete: 200-400 C, 2200, 1.5, 0.85, cost 0.05. T_max 500 C: R2 Sec 3.1.2 (high-temp concrete suitable up to 500 C)",Verified
+Hitec XL (Ca/Na/K nitrate),High,Liquid,130,500,1990,1.45,0.52,1.2,Nitrate decomposition,CSP / process heat,R1;R9,"Melting 130 C and composition 48Ca(NO3)2-7NaNO3-45KNO3: R1 Sec 3.1.1/Table 6. rho, cp, k, T_max not found in accessible sources",Partly verified
+Hitec (NaNO3-KNO3-NaNO2),High,Liquid,142,540,1800,1.5,0.57,0.9,Nitrite oxidation,CSP,R1;R10,"R10 Table 2: melting 142 C, stability 450-540 C, rho ~1800 and cp 1.5 at 400 C, cost ~0.90. k 0.57: R1 Table 4 (nitrite salts)",Verified - corrected
+Solar Salt (60NaNO3-40KNO3),High,Liquid,240,565,1800,1.5,0.52,0.5,Freezing point / decomposition,Commercial tower CSP,R1;R2;R10,"R10 Table 2: melting 240 C, stability 530-565 C, rho ~1800 and cp ~1.5 at 400 C, cost 0.50-0.80. k 0.52: R1 Table 4 (nitrate salts)",Verified - corrected
+Cast iron,High,Solid,200,750,7200,0.56,37.0,1.0,Oxidation / creep,Compact solid storage,R1;R2;R3,"R1 Table 1: 7200, 37, 0.56, cost 1.00. T_max 750 C: R3 (suitable for 500-750 C SHS duty). R3 Table 2 gives 7800 / 0.54 for BS grade 3D",Verified - corrected
+Rocks / gravel (basalt),High,Solid,20,800,2700,0.95,2.0,0.03,Thermal cracking,Packed-bed storage,R1,"Not verified: no accessible source gave basalt values. R1 Table 1 only lists sand-rock-mineral oil (200-300 C, 1700, 1.0, 1.3)",Not verified
+Chloride salt (MgCl2-KCl-NaCl),High,Liquid,380,800,1700,1.0,0.45,0.35,Container corrosion,Gen3 CSP,R10;R13,"R10 Table 2: melting 380 C, stability >800 C, rho ~1700 at 600 C, cp ~1.0 (500-800 C), cost <0.35. k not reported (0.45 is an estimate)",Verified - corrected (k unverified)
+Liquid sodium,High,Liquid,100,800,850,1.3,71.0,2.0,Boiling point / safety,Nuclear / advanced CSP,R1;R2;R10;R11,"R1 Table 4: rho 850, k 71, cp 1.3, cost 2.00 (application range 270-530 C). T_max 800 C: R10 (max operation >800 C). T_min ~100 C = above Na melting point 98 C",Verified - corrected
+Sand / ceramic particles,High,Solid,20,1000,1600,1.0,0.3,0.05,Sintering,Sand batteries / particle CSP,R10;R12;R13,"T_max 1000 C: R10 Table 1 (particles up to 1000 C); R12 (>800 C). rho, cp, k, cost not verified",Partly verified
+Refractory brick (magnesia),High,Solid,200,1200,3000,1.15,5.0,2.0,Refractory limit,Industrial thermal batteries,R1;R2;R3,"R1 Table 1 magnesia fire bricks: 200-1200 C, 3000, 5.0, 1.15, cost 2.00 (corrected from 1500 C / 0.80 USD)",Verified - corrected
+Graphite (inert atmosphere),High,Solid,20,2000,2230,0.71,100.0,2.5,Oxidation (needs inert gas),Experimental high-temp storage,R3,"R3 Table 2 pure graphite: rho 2230, cp 0.71 (room temperature; cp rises strongly with T). Needs inert gas (R3). k and T range not verified",Partly verified - corrected
